@@ -1,0 +1,427 @@
+/* ============================================================
+   style.css — Website Bucin 💖
+   External CSS — tanpa Google Fonts agar bisa offline
+   ============================================================ */
+
+/* ── Reset & Root ── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --pink:        #FF4D7D;
+  --pink-hover:  #E63368;
+  --pink-light:  #FF85A1;
+  --pink-pale:   #FFF0F5;
+  --pink-border: #FFB3C6;
+  --purple:      #C77DFF;
+  --purple-pale: #F3E8FF;
+  --white:       #FFFFFF;
+  --text-dark:   #3D1A2E;
+  --text-mid:    #A0446A;
+  --text-soft:   #D47A98;
+  --font:        'Segoe UI', Arial, sans-serif;
+  --radius-lg:   28px;
+  --radius-pill: 999px;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font);
+  background: var(--pink-pale);
+  min-height: 100vh;
+  overflow-x: hidden;
+  position: relative;
+  color: var(--text-dark);
+}
+
+/* ── Canvas Partikel ── */
+#particleCanvas {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ── Bar Warna Atas ── */
+.confetti-bar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: 6px;
+  background: linear-gradient(90deg,
+    #FF4D7D, #FF85A1, #FFB3C6,
+    #C77DFF, #85C1FF, #FFB3C6,
+    #FF4D7D
+  );
+  background-size: 300% 100%;
+  animation: barSlide 3s linear infinite;
+  z-index: 9999;
+}
+
+/* ── Sticker Pojok ── */
+.sticker-tl {
+  position: fixed;
+  top: 1.2rem; left: 1.2rem;
+  font-size: 2rem;
+  animation: stickerFloat 3s ease-in-out infinite;
+  z-index: 100;
+  pointer-events: none;
+}
+.sticker-tr {
+  position: fixed;
+  top: 1.2rem; right: 1.2rem;
+  font-size: 2rem;
+  animation: stickerFloat 3s 1s ease-in-out infinite;
+  z-index: 100;
+  pointer-events: none;
+}
+
+/* ── Layout Utama ── */
+.page-wrap {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 2rem 1rem;
+  gap: 1.25rem;
+}
+
+/* ── Jam Badge ── */
+.clock-badge {
+  background: var(--white);
+  border: 2.5px solid var(--pink-border);
+  border-radius: var(--radius-pill);
+  padding: 0.45rem 1.25rem;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--text-mid);
+  box-shadow: 0 4px 16px rgba(255,77,125,0.15);
+  animation: bounceIn 0.7s 0.2s cubic-bezier(0.34,1.56,0.64,1) both;
+  letter-spacing: 0.5px;
+}
+
+/* ── Kartu Utama ── */
+.main-card {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  border: 3px solid var(--pink-border);
+  box-shadow: 0 8px 40px rgba(255,77,125,0.18);
+  padding: 2.5rem 3rem;
+  max-width: 420px;
+  width: 100%;
+  text-align: center;
+  animation: bounceIn 0.9s 0.1s cubic-bezier(0.34,1.56,0.64,1) both;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Lingkaran dekorasi di pojok kartu */
+.main-card::before {
+  content: '';
+  position: absolute;
+  top: -50px; right: -50px;
+  width: 130px; height: 130px;
+  border-radius: 50%;
+  background: var(--pink-pale);
+  pointer-events: none;
+}
+.main-card::after {
+  content: '';
+  position: absolute;
+  bottom: -50px; left: -50px;
+  width: 120px; height: 120px;
+  border-radius: 50%;
+  background: var(--purple-pale);
+  pointer-events: none;
+}
+
+.card-inner { position: relative; z-index: 1; }
+
+/* ── Mascot ── */
+.mascot-wrap { margin-bottom: 0.85rem; }
+
+.mascot {
+  font-size: 76px;
+  line-height: 1;
+  display: inline-block;
+  animation: mascotWiggle 2s ease-in-out infinite;
+  transform-origin: bottom center;
+  cursor: pointer;
+  user-select: none;
+}
+
+.mascot-bubble {
+  display: inline-block;
+  background: var(--pink-pale);
+  border: 2px solid var(--pink-border);
+  border-radius: 12px;
+  padding: 0.28rem 0.85rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--pink);
+  margin-top: 0.35rem;
+  animation: fadeSlideUp 0.5s 1.2s ease both;
+  position: relative;
+}
+.mascot-bubble::before {
+  content: '';
+  position: absolute;
+  top: -8px; left: 50%;
+  transform: translateX(-50%);
+  border: 4px solid transparent;
+  border-bottom-color: var(--pink-border);
+}
+
+/* ── Judul Greeting ── */
+.greeting-title {
+  font-size: 1.65rem;
+  font-weight: 900;
+  color: var(--pink);
+  line-height: 1.4;
+  margin-bottom: 0.45rem;
+  animation: popIn 0.6s 0.4s cubic-bezier(0.34,1.56,0.64,1) both;
+}
+
+.greeting-sub {
+  font-size: 0.88rem;
+  color: var(--text-soft);
+  font-weight: 600;
+  margin-bottom: 1.1rem;
+  animation: fadeSlideUp 0.5s 0.6s ease both;
+}
+
+/* ── Deretan Hati ── */
+.hearts-row {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  margin-bottom: 1.1rem;
+  animation: fadeSlideUp 0.5s 0.75s ease both;
+}
+
+.heart-item {
+  font-size: 1.4rem;
+  display: inline-block;
+  animation: heartBeat 1.4s ease-in-out infinite;
+}
+.heart-item:nth-child(1) { animation-delay: 0.0s; }
+.heart-item:nth-child(2) { animation-delay: 0.25s; }
+.heart-item:nth-child(3) { animation-delay: 0.5s; }
+.heart-item:nth-child(4) { animation-delay: 0.75s; }
+.heart-item:nth-child(5) { animation-delay: 1.0s; }
+
+/* ── Sayang-o-Meter ── */
+.meter-wrap {
+  margin-bottom: 1rem;
+  animation: fadeSlideUp 0.5s 0.9s ease both;
+}
+
+.meter-label {
+  font-size: 0.75rem;
+  font-weight: 800;
+  color: var(--text-soft);
+  text-align: left;
+  margin-bottom: 0.3rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.meter-bar {
+  background: var(--pink-pale);
+  border: 1.5px solid var(--pink-border);
+  border-radius: var(--radius-pill);
+  height: 15px;
+  overflow: hidden;
+}
+
+.meter-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(90deg, #FF85A1, #FF4D7D, #FF3355, #FF4D7D);
+  background-size: 300% 100%;
+  animation:
+    meterFill   2s 1.2s ease-out forwards,
+    meterShimmer 2.5s 3.2s linear infinite;
+}
+
+.meter-pct {
+  font-size: 0.73rem;
+  font-weight: 800;
+  color: var(--pink);
+  text-align: right;
+  margin-top: 0.25rem;
+}
+
+/* ── Kotak Pesan ── */
+.msg-box {
+  background: var(--pink-pale);
+  border: 1.5px solid var(--pink-border);
+  border-radius: 14px;
+  padding: 0.75rem 1rem;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--text-mid);
+  min-height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1.1rem;
+  transition: transform 0.2s ease;
+  animation: fadeSlideUp 0.5s 1.05s ease both;
+}
+
+/* ── Tombol ── */
+.btn-group {
+  display: flex;
+  gap: 0.65rem;
+  justify-content: center;
+  margin-bottom: 0.75rem;
+  flex-wrap: wrap;
+  animation: fadeSlideUp 0.5s 1.25s ease both;
+}
+
+.btn {
+  border: none;
+  border-radius: var(--radius-pill);
+  padding: 0.7rem 1.5rem;
+  font-family: var(--font);
+  font-size: 0.9rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.15s, background 0.15s;
+}
+
+.btn-primary {
+  background: var(--pink);
+  color: var(--white);
+  box-shadow: 0 4px 18px rgba(255,77,125,0.38);
+}
+.btn-primary:hover {
+  background: var(--pink-hover);
+  transform: scale(1.07);
+  box-shadow: 0 6px 22px rgba(255,77,125,0.48);
+}
+.btn-primary:active { transform: scale(0.94); }
+
+.btn-secondary {
+  background: var(--purple-pale);
+  color: var(--purple);
+  border: 2px solid #ddb8ff;
+}
+.btn-secondary:hover {
+  background: var(--purple);
+  color: var(--white);
+  transform: scale(1.07);
+}
+.btn-secondary:active { transform: scale(0.94); }
+
+/* ── Counter Cinta ── */
+#cintaCounter {
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: var(--purple);
+  min-height: 1.2rem;
+  margin-bottom: 0.5rem;
+  transition: all 0.3s ease;
+}
+
+/* ── Baris Sparkle ── */
+.sparkle-row {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  animation: fadeSlideUp 0.5s 1.45s ease both;
+}
+
+.sparkle-item {
+  font-size: 1.1rem;
+  display: inline-block;
+  animation: sparkSpin 3s ease-in-out infinite;
+}
+.sparkle-item:nth-child(2) { animation-delay: 0.7s; }
+.sparkle-item:nth-child(3) { animation-delay: 1.4s; }
+
+/* ── Hati Terbang (dibuat via JS DOM) ── */
+.floating-love {
+  position: fixed;
+  pointer-events: none;
+  z-index: 50;
+  animation: floatUp linear forwards;
+  line-height: 1;
+}
+
+/* ── Footer ── */
+.footer-note {
+  font-size: 0.75rem;
+  color: var(--text-soft);
+  font-weight: 700;
+  animation: blinkSoft 2.5s ease-in-out infinite;
+}
+
+/* ══════════════════════════════════════
+   KEYFRAMES
+══════════════════════════════════════ */
+@keyframes bounceIn {
+  from { transform: scale(0.4); opacity: 0; }
+  to   { transform: scale(1);   opacity: 1; }
+}
+@keyframes popIn {
+  from { transform: scale(0.55); opacity: 0; }
+  to   { transform: scale(1);    opacity: 1; }
+}
+@keyframes fadeSlideUp {
+  from { transform: translateY(16px); opacity: 0; }
+  to   { transform: translateY(0);    opacity: 1; }
+}
+@keyframes barSlide {
+  0%   { background-position: 0%   50%; }
+  100% { background-position: 300% 50%; }
+}
+@keyframes stickerFloat {
+  0%,100% { transform: translateY(0)    rotate(-6deg); }
+  50%      { transform: translateY(-10px) rotate(6deg); }
+}
+@keyframes mascotWiggle {
+  0%,100% { transform: rotate(-6deg) scale(1); }
+  50%      { transform: rotate(6deg)  scale(1.06); }
+}
+@keyframes heartBeat {
+  0%,100% { transform: scale(1);    }
+  30%      { transform: scale(1.5);  }
+  60%      { transform: scale(0.92); }
+}
+@keyframes meterFill {
+  from { width: 0%; }
+  to   { width: 96%; }
+}
+@keyframes meterShimmer {
+  0%   { background-position: 0%   50%; }
+  100% { background-position: 300% 50%; }
+}
+@keyframes sparkSpin {
+  0%,100% { transform: rotate(-14deg) scale(1);    }
+  50%      { transform: rotate(14deg)  scale(1.28); }
+}
+@keyframes floatUp {
+  0%   { opacity: 1; transform: translateY(0)     rotate(0deg)  scale(1);   }
+  100% { opacity: 0; transform: translateY(-350px) rotate(50deg) scale(0.3); }
+}
+@keyframes blinkSoft {
+  0%,100% { opacity: 0.5; }
+  50%      { opacity: 1;   }
+}
+
+/* ── Responsive ── */
+@media (max-width: 480px) {
+  .main-card       { padding: 2rem 1.4rem; }
+  .greeting-title  { font-size: 1.35rem;   }
+  .mascot          { font-size: 62px;       }
+}

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hai Cantik! 💖 Selamat Pagi</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="confetti-bar"></div>
+<div class="sticker-tl">🌸</div>
+<div class="sticker-tr">💫</div>
+<canvas id="particleCanvas"></canvas>
+<div class="page-wrap">
+  <div class="clock-badge" id="jamDisplay">⏰ --:--:--</div>
+  <div class="main-card">
+    <div class="card-inner">
+      <div class="mascot-wrap">
+        <div class="mascot" onclick="klikMascot()">🐻</div>
+        <div class="mascot-bubble">💬 Klik aku yuk!</div>
+      </div>
+      <h1 class="greeting-title" id="greetingTitle">Hai, Selamat Pagi yaa<br>Cantik! 🌅</h1>
+      <p class="greeting-sub" id="greetingSub">Hari yang cerah menunggumu!</p>
+      <div class="hearts-row">
+        <span class="heart-item">💕</span>
+        <span class="heart-item">💗</span>
+        <span class="heart-item">💖</span>
+        <span class="heart-item">💗</span>
+        <span class="heart-item">💕</span>
+      </div>
+      <div class="meter-wrap">
+        <div class="meter-label">❤️ Sayang-o-meter</div>
+        <div class="meter-bar">
+          <div class="meter-fill" id="meterFill"></div>
+        </div>
+        <div class="meter-pct">96% dan terus bertambah... 💘</div>
+      </div>
+      <div class="msg-box" id="msgBox">✨ Klik tombol di bawah untuk kirim semangat pagi!</div>
+      <div class="btn-group">
+        <button class="btn btn-primary" onclick="kirimCinta()">💌 Kirim Cinta</button>
+        <button class="btn btn-secondary" onclick="resetCinta()">🔄 Reset</button>
+      </div>
+      <div id="cintaCounter"></div>
+      <div class="sparkle-row">
+        <span class="sparkle-item">🌟</span>
+        <span class="sparkle-item">🌸</span>
+        <span class="sparkle-item">🌟</span>
+      </div>
+    </div>
+  </div>
+  <p class="footer-note">dibuat dengan 💖 khusus untukmu</p>
+</div>
+<script src="js/script.js"></script>
+</body>
+</html>
